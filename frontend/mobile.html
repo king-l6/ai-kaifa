@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI前沿日报</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; color: #1f2937; margin-bottom: 8px; }
+        .header p { color: #6b7280; font-size: 14px; }
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .stat {
+            flex: 1;
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value { font-size: 24px; font-weight: 700; color: #1f2937; }
+        .stat-label { font-size: 12px; color: #6b7280; }
+        .item {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .item-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .item-title:active { color: #6366f1; }
+        .item-source {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        .item-source.github { background: #f3f4f6; color: #333; }
+        .item-source.hackernews { background: #fff7ed; color: #c2410c; }
+        .item-source.arxiv { background: #fef2f2; color: #b91c1c; }
+        .item-source.juejin { background: #eff6ff; color: #1d4ed8; }
+        .item-desc {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        .item-score {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .score-badge {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .score-detail {
+            font-size: 12px;
+            color: #9ca3af;
+            padding: 6px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AI前沿日报</h1>
+            <p id="date"></p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="total">-</div>
+                    <div class="stat-label">今日收录</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="elite">-</div>
+                    <div class="stat-label">精选精华</div>
+                </div>
+            </div>
+        </div>
+        <div id="items"></div>
+        <div class="footer">
+            数据来源: GitHub, Hacker News, arXiv, 掘金
+        </div>
+    </div>
+    <script>
+        // 嵌入数据
+        const DATA = __DATA_PLACEHOLDER__;
+
+        document.getElementById('date').textContent = DATA.date;
+        document.getElementById('total').textContent = DATA.stats.total_items;
+        document.getElementById('elite').textContent = DATA.stats.elite_items;
+
+        const container = document.getElementById('items');
+        DATA.elite.forEach((item, i) => {
+            const sourceNames = {github: 'GitHub', hackernews: 'HN', arxiv: 'arXiv', juejin: '掘金', zhihu: '知乎'};
+            const title = item.title || item.name || '未知';
+            const desc = (item.description || item.abstract || '').slice(0, 100);
+            const source = item.source || 'unknown';
+
+            container.innerHTML += `
+                <div class="item">
+                    <div class="item-header">
+                        <a class="item-title" href="${item.url}" target="_blank">${title}</a>
+                        <span class="item-source ${source}">${sourceNames[source] || source}</span>
+                    </div>
+                    ${desc ? `<div class="item-desc">${desc}${desc.length >= 100 ? '...' : ''}</div>` : ''}
+                    <div class="item-score">
+                        <span class="score-badge">⭐ ${item.final_score}</span>
+                        <span class="score-detail">热度${item.hot_score} | 实用${item.utility_score}</span>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

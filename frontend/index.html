@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI前沿日报</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 主Tab切换 -->
+        <div class="main-tabs">
+            <button class="main-tab active" data-tab="daily" onclick="switchTab('daily')">🚀 前沿日报</button>
+            <button class="main-tab" data-tab="interview" onclick="switchTab('interview')">💼 AI面试</button>
+        </div>
+
+        <!-- 前沿日报内容 -->
+        <div id="daily-content" class="tab-content">
+            <!-- 头部 -->
+            <header class="header">
+                <div class="header-content">
+                    <h1>🚀 AI前沿日报</h1>
+                    <p class="subtitle">每日精选AI应用开发、AI工程领域最前沿内容</p>
+                </div>
+                <div class="header-actions">
+                    <span id="update-time" class="update-time"></span>
+                    <button id="refresh-btn" class="refresh-btn" onclick="refreshData()">
+                        <span class="refresh-icon">🔄</span> 刷新
+                    </button>
+                </div>
+            </header>
+
+            <!-- 统计卡片 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">-</div>
+                    <div class="stat-label">今日收录</div>
+                </div>
+                <div class="stat-card elite">
+                    <div class="stat-value" id="stat-elite">-</div>
+                    <div class="stat-label">精选精华</div>
+                </div>
+                <div class="stat-card github">
+                    <div class="stat-value" id="stat-github">-</div>
+                    <div class="stat-label">GitHub</div>
+                </div>
+                <div class="stat-card hn">
+                    <div class="stat-value" id="stat-hn">-</div>
+                    <div class="stat-label">Hacker News</div>
+                </div>
+                <div class="stat-card arxiv">
+                    <div class="stat-value" id="stat-arxiv">-</div>
+                    <div class="stat-label">arXiv论文</div>
+                </div>
+                <div class="stat-card domestic">
+                    <div class="stat-value" id="stat-domestic">-</div>
+                    <div class="stat-label">国内平台</div>
+                </div>
+            </div>
+
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all" onclick="filterItems('all')">全部精华</button>
+                    <button class="filter-tab" data-filter="github" onclick="filterItems('github')">GitHub</button>
+                    <button class="filter-tab" data-filter="hackernews" onclick="filterItems('hackernews')">Hacker News</button>
+                    <button class="filter-tab" data-filter="arxiv" onclick="filterItems('arxiv')">arXiv</button>
+                    <button class="filter-tab" data-filter="domestic" onclick="filterItems('domestic')">国内平台</button>
+                </div>
+                <div class="sort-options">
+                    <select id="sort-select" onchange="sortItems()">
+                        <option value="final">综合评分</option>
+                        <option value="hot">热度优先</option>
+                        <option value="utility">实用优先</option>
+                        <option value="innovation">创新优先</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <main class="content">
+                <div id="items-list" class="items-list"></div>
+            </main>
+
+            <!-- 历史记录 -->
+            <div class="history-section">
+                <h3>📅 历史日报</h3>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </div>
+
+        <!-- AI面试内容 -->
+        <div id="interview-content" class="tab-content" style="display:none;">
+            <header class="header">
+                <div class="header-content">
+                    <h1>💼 AI面试</h1>
+                    <p class="subtitle">AI开发面试题、面经、真题精选</p>
+                </div>
+                <div class="header-actions">
+                    <span id="interview-update-time" class="update-time"></span>
+                    <button class="refresh-btn" onclick="refreshInterviewData()">
+                        <span class="refresh-icon">🔄</span> 刷新
+                    </button>
+                </div>
+            </header>
+
+            <!-- 面试统计 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="interview-total">-</div>
+                    <div class="stat-label">今日收录</div>
+                </div>
+                <div class="stat-card elite">
+                    <div class="stat-value" id="interview-questions">-</div>
+                    <div class="stat-label">面试题</div>
+                </div>
+                <div class="stat-card github">
+                    <div class="stat-value" id="interview-experience">-</div>
+                    <div class="stat-label">面经分享</div>
+                </div>
+                <div class="stat-card arxiv">
+                    <div class="stat-value" id="interview-repos">-</div>
+                    <div class="stat-label">题库仓库</div>
+                </div>
+            </div>
+
+            <!-- 面试筛选 -->
+            <div class="filter-bar">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all" onclick="filterInterview('all')">全部</button>
+                    <button class="filter-tab" data-filter="interview" onclick="filterInterview('interview')">面试题</button>
+                    <button class="filter-tab" data-filter="experience" onclick="filterInterview('experience')">面经</button>
+                    <button class="filter-tab" data-filter="repo" onclick="filterInterview('repo')">题库仓库</button>
+                </div>
+            </div>
+
+            <!-- 面试内容 -->
+            <main class="content">
+                <div id="interview-list" class="items-list"></div>
+            </main>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>AI前沿日报 - 每日自动更新 | 数据来源: GitHub, Hacker News, arXiv, 掘金, 知乎</p>
+        </footer>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p>正在获取最新数据...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
